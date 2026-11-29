@@ -1,5 +1,7 @@
 # `goldbach-frontier`: Lean 4 Formalization of Goldbach Exceptional-Set Bounds
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24657046.svg)](https://doi.org/10.5281/zenodo.24657046)
+
 Formal Lean 4 proofs and exact rational certificates for power-saving upper bounds on the binary Goldbach exceptional set, hereditary additive energy of exceptional sets, and related additive prime-representation theorems.
 
 Goldbach's binary conjecture itself (including for sufficiently large even integers) remains open. Where a formal theorem below asserts that a constant or threshold exists (`∃ C > 0`, `∃ N₀`, `∃ X₀`), no numerical value was tracked.
@@ -115,4 +117,6 @@ The unconditional (level-1) theorems discharge the Generalized Riemann Hypothesi
 
 ## How to Cite
 
-Citation metadata is provided in [CITATION.cff](CITATION.cff). If citing the unconditional theorems, please also cite the upstream Lean 4 proof of the Generalized Riemann Hypothesis ([grh-lean](https://github.com/lsernau/grh-lean)) at commit `72fead102f663d5c7a407964a13dc0cf9d977207`.
+Citation metadata is in [CITATION.cff](CITATION.cff). The repository is archived on Zenodo: [10.5281/zenodo.24657046](https://doi.org/10.5281/zenodo.24657046) always resolves to the latest version, and [10.5281/zenodo.24657047](https://doi.org/10.5281/zenodo.24657047) is version 0.1.0.
+
+If you cite the theorems that carry no hypothesis, please also cite the Lean proof of the Riemann hypothesis for Dirichlet $L$-functions on which they rest: the original release by Levent Alpöge, with Claude (mirrored unchanged at [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)), and the compact edition [grh-lean](https://github.com/lsernau/grh-lean) at commit `72fead102f663d5c7a407964a13dc0cf9d977207`, which this repository imports. Please cite Lean 4 and Mathlib as well; every proof here is built on them.
