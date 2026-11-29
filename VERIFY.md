@@ -27,7 +27,7 @@ This tree has been rebuilt in full, and its entry points have been audited on th
   | Group | Declarations replayed | Closure | Result |
   |---|---|---:|---|
   | Smoke test | `goldbach_unconditional_iff_neg_one_mem_or_double` | 6,558 | passed, 29 November 2026 |
-  | Four powers of two | `linnik_four_powers_grh_unconditional`, `linnik_four_powers_grh_weighted_unconditional` | — | started 29 November 2026 with a time limit; the result is recorded in later revisions of this file |
+  | Four powers of two | `linnik_four_powers_grh_unconditional`, `linnik_four_powers_grh_weighted_unconditional` | — | not completed: stopped at a 45-minute limit on 29 November 2026 (peak 12 GiB); these two theorems were checked on the development tree by the compact-GRH proof stream |
 
 One change to a proof file was made during the rebuild. In `Goldbach/Unconditional/Companions.lean` the theorem `dual_family_exceptional_unconditional` is now stated by its name in `Goldbach.Challenge` and proved from `Goldbach.DualFamily.dual_family_exceptional_sdiff` (new module `Goldbach/DualFamilyComplement.lean`), and an import of `Goldbach.EnergyThirdChecks` was added. The reason is that the compact GRH library declares a classical decidability instance globally, so a statement about `(ZMod N)ˣ` written out in a file that imports it carries a different `Fintype` instance than the same statement in `Goldbach.Challenge`. On the development tree the wrapper had not been compiled against the compact library directly; the two were joined at the level of exported proofs.
 
