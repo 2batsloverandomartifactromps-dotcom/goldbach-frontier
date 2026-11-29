@@ -9,7 +9,7 @@ authors:
   - name: "Gemini (Google)"
   - name: "GPT (OpenAI)"
 license: Apache-2.0
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-11-29"
 abstract: >-
   Lean 4 formalization and exact rational certificates for power-saving upper
