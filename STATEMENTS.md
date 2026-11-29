@@ -842,3 +842,34 @@ where $S(u, v; h)$ is the Kloosterman sum, $g = (R, m)$, $C = H\sqrt{R}$, $A = (
 - *Uniformity in $\tau$: a sketch.* The corollary is stated for a fixed smooth weight, with an implied constant that depends on finitely many of its derivatives. The hypothesis asks for the modulated weights $\omega(u)e(\tau u)$ with one constant $K(\omega, \varepsilon)$ and the factor $(1 + |\tau|)^7$. Counting the derivatives used in the published proof (four in one variable for Fourier inversion, two in the Bessel-transform estimates, for both signs) gives a loss of at most $(1 + |\tau|)^6$, which is why the exponent $7$ was chosen. This count has not been written out in full, with explicit finite-order estimates for each part of the spectrum.
 
 Until the second point is written out, the accurate description of the level-2 theorem is: the exponent $19/150$ follows, with a Lean proof, from the displayed bound for sums of Kloosterman sums, and that bound is expected to follow from the published corollary by the argument just described.
+
+## 4. The Key Results in Mathlib's Vocabulary
+
+The statements above use a few project definitions (`sumFailures`, `classicalFailures`, `energy`, and others). For a reader who wants to check what a theorem says without trusting any definition of this repository, the key results are also stated with every project definition expanded, so that only Mathlib's notions appear.
+
+- `lean/Goldbach/CanonicalStatements.lean` to `CanonicalStatements7.lean` (namespace `Goldbach.Canonical`): 62 restatements, each proved from the corresponding theorem of this repository by unfolding definitions. They do not import the proof of the Riemann hypothesis for Dirichlet $L$-functions; those that use it take it as an explicit argument `H : DirichletLZerosOnLine`.
+- `lean/Goldbach/Unconditional/Canonical.lean` (namespace `Goldbach.Unconditional.Canonical`): the 58 of them that use it, with the argument discharged by the theorem `LFunction_eq_zero_re`. The four others (the unit-group criterion, the two parity statements and the dilution barrier) do not use it.
+- `lean/Goldbach/CanonicalSanity.lean`: small checks that the expanded definitions mean what they should on concrete instances (for example, the exceptional set up to 100 is empty, and the energy of a two-point set).
+
+For example, the main theorem reads, with no project definition:
+
+```lean
+theorem Goldbach.Unconditional.Canonical.goldbach_exceptional_classical_29_225 :
+    ∀ θ : ℝ, (29 / 225 : ℝ) < θ →
+      ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 1 ≤ X →
+        (((Finset.Icc 4 X).filter (fun n =>
+          Even n ∧ ¬ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = n)).card : ℝ) ≤ C * (X : ℝ) ^ θ
+```
+
+and the theorem on powers of two:
+
+```lean
+theorem Goldbach.Unconditional.Canonical.linnik_four_powers_grh :
+    ∃ N₀ : ℕ, ∀ N ≥ N₀, Even N →
+      ∃ p q ν₁ ν₂ ν₃ ν₄ : ℕ, p.Prime ∧ q.Prime ∧ 1 ≤ ν₁ ∧ 1 ≤ ν₂ ∧ 1 ≤ ν₃ ∧ 1 ≤ ν₄ ∧
+        p + q + 2 ^ ν₁ + 2 ^ ν₂ + 2 ^ ν₃ + 2 ^ ν₄ = N
+```
+
+In the source of `Goldbach/Unconditional/Canonical.lean` each statement is written `type_of% (…)`, which makes it, by construction, the statement of the theorem of `Goldbach.Canonical` with the argument `H` removed; the displays above are what Lean reports for them. `scripts/axioms_canonical.lean` prints their axioms: the three standard ones for all 58.
+
+The restatement of the level-2 theorem (`goldbach_exceptional_classical_19_150` and its dyadic form) has the bound for sums of Kloosterman sums written out as a premise, with the Kloosterman sum itself expanded.

@@ -46,7 +46,7 @@ If `PREBUILT_MATHLIB` is empty, `build.sh` looks in `.lake/packages/*/.lake/buil
 compiled file is up to date, logs wall time and peak memory per module, and ends with a `SUMMARY`
 line. It can be interrupted and resumed.
 
-The default build (6,666 modules: everything behind the 113 level-1 theorems and the level-2 `19/150`
+The default build (6,675 modules: everything behind the 113 level-1 theorems and the level-2 `19/150`
 theorem):
 
 ```bash
@@ -80,7 +80,7 @@ systemd-run --user --scope -p MemoryMax=24G -p MemorySwapMax=1G -p OOMPolicy=con
     --lean "$LEAN_BIN" --out "$OUT_DIR"
 ```
 
-The build has succeeded when the last line reads `failures=0 blocked=0 total=6666`. On the reference
+The build has succeeded when the last line reads `failures=0 blocked=0 total=6675`. On the reference
 run the module times added up to 19.7 hours; divide by the number of jobs for the elapsed time.
 
 The 178 modules under `lean/heavy/` (two older milestones) are not part of the default build; their
@@ -112,7 +112,10 @@ sys.exit(0 if len(items) == 117 and not bad else 1)
 PY
 ```
 
-The level-2 theorems take the published bound for sums of Kloosterman sums as an explicit hypothesis
+The same check for the 58 restatements of `Goldbach.Unconditional.Canonical` (the key results with every
+project definition expanded): run `scripts/axioms_canonical.lean` in the same way and expect 58 declarations.
+
+The level-2 theorems take a bound for sums of Kloosterman sums as an explicit hypothesis
 (`Goldbach.DS7.PublishedKloostermanBoundWith (1 / 2)`); it appears in their statements, not among their
 axioms.
 

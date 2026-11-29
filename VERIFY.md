@@ -8,25 +8,26 @@ This document records the Lean toolchain, upstream dependency pins, forbidden-co
 
 This tree has been rebuilt in full, and its entry points have been audited on the rebuilt environment. Commands are in [scripts/verify.md](scripts/verify.md).
 
-- **Full rebuild: done, 29 November 2026.** [scripts/build.sh](scripts/build.sh) `--all --skip-buckets heavy`, Lean `v4.33.1`, `-DautoImplicit=false` for all project modules. Final summary line: `failures=0 blocked=0 total=6666`.
+- **Full rebuild: done, 29 November 2026.** [scripts/build.sh](scripts/build.sh) `--all --skip-buckets heavy`, Lean `v4.33.1`, `-DautoImplicit=false` for all project modules. Final summary line: `failures=0 blocked=0 total=6675`.
 
   | Part of the tree | Modules |
   |---|---:|
-  | `Goldbach.*` (proofs, certificates, `Goldbach.Challenge`, `Goldbach.Unconditional.*`, `Goldbach.Published.*`) | 5,279 |
+  | `Goldbach.*` (proofs, certificates, `Goldbach.Challenge`, `Goldbach.Unconditional.*`, `Goldbach.Published.*`) | 5,288 |
   | Bridge to the GRH proof (`GoldbachBridge.*` and its supporting modules) | 105 |
   | Compact GRH proof (`lean/vendor/grh-compact`) | 795 |
   | Original GRH release (`lean/vendor/release-lib`, fetched by [scripts/fetch_original_library.sh](scripts/fetch_original_library.sh)) | 481 |
   | Prime number theorem (`lean/vendor/pnt`) | 6 |
-  | **Total** | **6,666** |
+  | **Total** | **6,675** |
 
   The compile records of these modules add up to 19.7 hours of single-module wall time. The largest peak memory of one module was 14.0 GiB (`GoldbachBridge.ChenMesh`), then 13.5 GiB (`Goldbach.DoubleSieve4SignAuxEval`); certificate modules of the `29/225` witness reached 11.0 GiB. The build ran in several resumed passes, with up to ten Lean processes inside a 24 GiB memory-limited control group. The 178 modules under [lean/heavy/](lean/heavy/README.md) (the older `23/160` and `1/7` milestones, with files that need 15 to 29 GiB each) are outside the default build and were not rebuilt in this tree.
 - **Axiom report: done, 29 November 2026.** [scripts/axioms.lean](scripts/axioms.lean) on the rebuilt environment lists 117 declarations: `Goldbach.Unconditional.all_level1_checked`, the 113 level-1 theorems, `Goldbach.Published.level2_checked` and the two level-2 theorems. Every one reports `[propext, Classical.choice, Quot.sound]`; none reports `sorryAx`, `Lean.ofReduceBool`, `Lean.trustCompiler` or any other axiom.
+- **Restatements: done, 29 November 2026.** [scripts/axioms_canonical.lean](scripts/axioms_canonical.lean) lists the 58 theorems of `Goldbach.Unconditional.Canonical`, which restate the key results with every project definition expanded; every one reports `[propext, Classical.choice, Quot.sound]`.
 - **Fresh-kernel replay on this tree: partial, by choice.** [scripts/ReplayRoots.lean](scripts/ReplayRoots.lean) re-checks the dependency closure of named declarations in an empty kernel environment and refuses any axiom beyond the three standard ones. A replay repeats, in one process, the exact arithmetic of the certificates that the rebuild has already checked, and takes hours for each certificate family. Those closures were replayed on the development tree (section 3.2), so on this tree only the following have been run:
 
   | Group | Declarations replayed | Closure | Result |
   |---|---|---:|---|
   | Smoke test | `goldbach_unconditional_iff_neg_one_mem_or_double` | 6,558 | passed, 29 November 2026 |
-  | Four powers of two | `linnik_four_powers_grh_unconditional`, `linnik_four_powers_grh_weighted_unconditional` | — | in progress at the time of this commit |
+  | Four powers of two | `linnik_four_powers_grh_unconditional`, `linnik_four_powers_grh_weighted_unconditional` | — | started 29 November 2026 with a time limit; the result is recorded in later revisions of this file |
 
 One change to a proof file was made during the rebuild. In `Goldbach/Unconditional/Companions.lean` the theorem `dual_family_exceptional_unconditional` is now stated by its name in `Goldbach.Challenge` and proved from `Goldbach.DualFamily.dual_family_exceptional_sdiff` (new module `Goldbach/DualFamilyComplement.lean`), and an import of `Goldbach.EnergyThirdChecks` was added. The reason is that the compact GRH library declares a classical decidability instance globally, so a statement about `(ZMod N)ˣ` written out in a file that imports it carries a different `Fintype` instance than the same statement in `Goldbach.Challenge`. On the development tree the wrapper had not been compiled against the compact library directly; the two were joined at the level of exported proofs.
 
@@ -165,7 +166,7 @@ All figures below are taken directly from recorded timing logs. Where a log reco
 
 From the per-module records of the rebuild completed on 29 November 2026 (prebuilt Mathlib excluded):
 
-- **Default build, 6,666 modules:** 19.7 hours of single-module wall time in total with `LEAN_NUM_THREADS=2`; divide by the number of parallel jobs for an estimate of elapsed time. Slowest module: `GoldbachBridge.ChenMesh`, 195 s. Largest peak memory: 14.0 GiB (`GoldbachBridge.ChenMesh`), 13.5 GiB (`Goldbach.DoubleSieve4SignAuxEval`), 11.1 GiB (`Goldbach.DoubleSieve3SignAuxEval`), 11.0 GiB (certificate modules of the `29/225` witness).
+- **Default build, 6,675 modules:** 19.7 hours of single-module wall time in total with `LEAN_NUM_THREADS=2`; divide by the number of parallel jobs for an estimate of elapsed time. Slowest module: `GoldbachBridge.ChenMesh`, 195 s. Largest peak memory: 14.0 GiB (`GoldbachBridge.ChenMesh`), 13.5 GiB (`Goldbach.DoubleSieve4SignAuxEval`), 11.1 GiB (`Goldbach.DoubleSieve3SignAuxEval`), 11.0 GiB (certificate modules of the `29/225` witness).
 - **Resident memory is mostly shared.** Every Lean process maps the same compiled Mathlib, so ten processes that each report 7 to 9 GiB ran together inside a 24 GiB control group. `scripts/build.sh` can limit concurrency by expected peak memory (`--mem-budget-gb`) and wait for free memory before each launch (`--min-avail-gb`).
 - **Not in the default build:** the 178 modules under `lean/heavy/`, whose largest files need 15 to 29 GiB each.
 
@@ -177,6 +178,6 @@ The GitHub Actions workflow in [.github/workflows/ci.yml](.github/workflows/ci.y
 
 1. **Memory exceeds standard CI runners.** Standard GitHub-hosted Linux runners provide 7–16 GB RAM. Individual modules peak at 14.0 GiB (`GoldbachBridge.ChenMesh`), 13.5 GiB (`Goldbach.DoubleSieve4SignAuxEval`) and 11.0 GiB (certificate modules of the `29/225` witness), and a monolithic fresh replay on the original tree peaked at `29.6 GiB`.
 2. **Runtime exceeds standard CI job limits.** Rebuilding the tree took 19.7 module-hours (about 7 hours of elapsed time at `-j 3`), and the kernel replays take several hours more, beyond GitHub Actions' 6-hour limit per job.
-3. **Build-artifact footprint.** The default build comprises 6,666 Lean modules (about 90 MB of source) plus prebuilt Mathlib and several gigabytes of compiled `.olean` artifacts, exceeding standard CI cache budgets.
+3. **Build-artifact footprint.** The default build comprises 6,675 Lean modules (about 90 MB of source) plus prebuilt Mathlib and several gigabytes of compiled `.olean` artifacts, exceeding standard CI cache budgets.
 
 To run the full rebuild, axiom check, and kernel replay locally, follow [scripts/verify.md](scripts/verify.md).
