@@ -10,6 +10,8 @@ Goldbach's binary conjecture itself (including for sufficiently large even integ
 
 This repository is joint work of Andrew D. Droll with three AI systems: Claude (Anthropic), Gemini (Google) and GPT (OpenAI). The versions used were Claude Fable 5.2 and Claude Opus 5.5; Gemini 4 Carbon and Gemini 4 Neon; and GPT-6.2 Sol and GPT-6.2 Astra. Claude Sonnet 5.5 was used for auxiliary tasks. The mathematical arguments, the Lean text, the certificates and the documentation were produced by these systems, working in parallel under his direction; he conceived and directed the project, set its standards of evidence, and decided what to pursue and what to publish. A claim made by one system was relied on only after a system from another family had refereed it, and every theorem listed as kernel-checked was checked by the Lean kernel. Andrew D. Droll takes responsibility for the contents. Details are under [Provenance](#provenance).
 
+What the human author contributed is recorded entry by entry in [HUMAN-CONTRIBUTIONS.md](HUMAN-CONTRIBUTIONS.md): 79 contributions over eight days (directions, rules of method, mathematical ideas, corrections of the systems' errors), each traced to a theorem, to an entry of the ledger of failed routes, or to the project log, including the ideas that ended as dead ends.
+
 ## Verification status of this tree
 
 This tree has been rebuilt in full, and its entry points have been audited on the rebuilt environment.
@@ -94,6 +96,7 @@ All Lean proofs target Lean `v4.33.1` with Mathlib commit `0df444a360eaa60ab8c11
 ## Repository Layout
 
 - [README.md](README.md) — overview, tree verification status, headline theorem table, and status classification.
+- [HUMAN-CONTRIBUTIONS.md](HUMAN-CONTRIBUTIONS.md) — what the human author contributed, entry by entry, with the effect of each.
 - [STATEMENTS.md](STATEMENTS.md) — verbatim Lean statements and non-Mathlib definitions for the level-1 headline theorems, with plain mathematical readings and notes on formal conventions.
 - [VERIFY.md](VERIFY.md) — toolchain, upstream GRH pin, forbidden-construct audit, original-tree cumulative kernel checks, measured costs, and verification status of this tree.
 - [lean-toolchain](lean-toolchain), [lakefile.toml](lakefile.toml), and [lake-manifest.json](lake-manifest.json) — Lean `v4.33.1` and Mathlib `0df444a` package pins with opt-in Lake targets.
