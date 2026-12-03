@@ -142,8 +142,9 @@ closure 3 h 32 min (9 GiB); those records are in [../VERIFY.md](../VERIFY.md), s
 
 ## Level-3 certificates
 
-The level-3 records (`6183/50000` and `64209/500000`) are verified with the Python standard library
-only (run without `-O`):
+The certificates of the two provisional level-3 bounds (`6183/50000` and `64209/500000`) are checked with
+the Python standard library only (run without `-O`). These commands check the finite certificates; they do not
+check the analytic part, which is in the unrefereed working notes in [../notes/level3/](../notes/level3/README.md):
 
 ```bash
 python3 -B scripts/level3/cert_audit.py last66c last66c --verify

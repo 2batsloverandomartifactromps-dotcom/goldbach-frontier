@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Independent exact-rational verification of all active factored tags and admissions.
+"""Independent exact-rational check of the range conditions of all active factored tags.
+
+This checks that every tagged box satisfies the numeric conditions under which its estimate
+(KW-1, KW-1c, LM-3, FM-1) is claimed to apply. It does not check that the estimate holds there:
+that analytic part is in notes/level3/ and is not proved.
 
 Pure Python standard library.
 Maximizes linear forms over clipped boxes via explicit exact vertex enumeration of
@@ -358,7 +362,7 @@ def main():
     assert d_res["method_counts"] == {"KW-1": 12, "KW-1c": 32}
     if args.out is not None:
         args.out.write_text(json.dumps({"spectral": s_res, "dirichlet": d_res}, indent=2) + "\n")
-    print("ALL ADMISSIONS INDEPENDENTLY VERIFIED.")
+    print("ALL ADMISSION RANGE CONDITIONS VERIFIED (numeric conditions only; the analytic estimates are not checked here).")
 
 
 if __name__ == "__main__":
