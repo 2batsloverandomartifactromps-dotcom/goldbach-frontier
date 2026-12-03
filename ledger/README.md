@@ -12,8 +12,9 @@ the release.
   method works but loses the saving it was meant to give. The
   evidence label in each entry (proved, checked by a named script, read at source, sketched, open) says how far the
   entry itself was checked. Most entries have not been refereed to the standard of the papers.
-- **Tags in the entries** such as `council/RP2-PRICE-ALL.md` name working reports of the project; those reports are
-  not part of this release. Names in brackets such as `[GPT, RP2]` say which system produced the argument.
+- **Tags in the entries** such as `council/RP2-PRICE-ALL.md` name working reports of the project. The eight reports
+  behind the provisional level-3 bounds are published unedited in [../notes/level3/](../notes/level3/README.md); the
+  other reports are not part of this release. Names in brackets such as `[GPT, RP2]` say which system produced the argument.
 - **Citing.** Refer to an entry by its identifier (for example F-EXP-185) and to this file at a tagged release of the
   repository. The file will be extended in place: identifiers are stable and are never reused.
 

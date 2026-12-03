@@ -19,5 +19,5 @@ jobs:
       - name: Check Markdown links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --verbose --no-progress --include-fragments --accept 200,204,206,429 --exclude-path ledger/LEDGER-FAILED-ROUTES.md "**/*.md"
+          args: --verbose --no-progress --include-fragments --accept 200,204,206,429 --exclude-path ledger/LEDGER-FAILED-ROUTES.md --exclude-path notes/level3/working-notes "**/*.md"
           fail: true
