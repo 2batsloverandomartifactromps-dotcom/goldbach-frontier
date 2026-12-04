@@ -2867,3 +2867,83 @@ of the project, which are not part of this release. Most entries have not been r
 - F-Z2-004 · Crossing $|\mathcal{A}|N^{3/2}$ on missing-digit Cantor sets via base-$b$ jump counting alone · entry
 - F-Z2-005 · Injecting Chang–Hanson–Shkredov character bounds $|\widehat{\mathbf{1}_{\mathcal{A}}}(\bar\eta)| \ll |\mathcal{A}|q^{-\delta_0}$ via triangle inequality in $\eta$ · entry
 - F-Z2-006 · Naive partial summation of $e(n\beta)$ at low denominators $r \ll N^{1/4}$ in the pointwise GRH Möbius bound · entry
+
+---
+
+# Proposed ledger section — Polynomial cut family (cubic threefold energy)
+
+> Draft contributed from the work on `L-goldbach-cut-5b31165ddb202c44682a5942` (8-tuple collision
+> count of a cubic polynomial over an arbitrary subset, target `C·M^ε·|A|⁵`).
+> Format follows LEDGER-FAILED-ROUTES.md. All routes below were actually tried, with exact
+> counterexamples or exact exponent gaps; positive results that DID land are listed at the end
+> and are board-verified (Lean 4.36.0, no sorry, axioms [propext, Classical.choice, Quot.sound]).
+> References point to files under the working tree `work-goldbach/`.
+
+## Polynomial cut family
+
+### F-POLY-001 · Set-form Weyl recursion for arbitrary subsets
+
+- track: exponent | status: BARRIER | claim: Run the standard Weyl differencing `|S_A|² = n + 2Re Σ_h T_h` over an arbitrary subset and reach `∫|S_A|⁶ ≪ M^ε n³`.
+- killed-by: [proved] The recursion lands at `J₃ ≤ M^ε n³ + 2·min(M^{1/2},n)·n^{7/2}`. The two half-powers have separate structural sources: `Σ_h` over `#H ≤ M` shifts (an interval has `#H = X = n`, subsets only `M`) leaves `M^{1/2}` after the Cauchy step, and the pointwise coarsening `J₄ ≤ n²J₂` leaves `n^{1/2}`. Dyadic layering by `c_h = |A_h|` does not remove either (each layer reproduces the same two losses; `Σ_h c_h = n²/2` only bounds the mass, not the count of shifts). ref: work-goldbach/v3/weylset/DECISION.md (§A).
+- scope: Integral-form Weyl differencing with Cauchy + pointwise coarsening. The `sup`-form variant is separately FALSE (F-POLY-002).
+- open: A Bourgain-type recursion weighted by the difference-set structure `c_h`, or a second differencing of `T_h` that closes `∫|T_h|⁴ ≪ M^ε c_h²` (that inequality itself is TRUE and was proved; the obstruction is feeding it back without the `#H` count). | tags: Weyl, differencing, subset, sixth moment, shift count
+
+### F-POLY-002 · sup-form Weyl inequality for subsets
+
+- track: exponent | status: FALSE | claim: `sup_{α∈minor} |Σ_{a∈A} e(αP(a))| ≪ |A|^{σ+ε}`, σ = 1/2^{d−1}.
+- killed-by: [proved] Counterexample: α irrational, P cubic, `A := {n ≤ M : ‖αP(n)‖ ≤ 1/8}` has `|A| ≈ M/4` and `Re S_A ≥ 0.707|A| ≈ 0.177M`, while `|A|^{1/4} ≈ 0.354M^{3/4}` — violated for large M. Same source: the max-fiber of the 3-fold representation function over the full interval grows like `≈ 3.2√M` (numerics), so no pointwise bound of the sup type exists. ref: GitHub issue CGandGameEngineLearner/goldbach-proofs#7953 §5; work-goldbach/v3/weylset/DECISION.md (§C/D).
+- scope: Any route whose intermediate step is a sup bound over α or over the target value t.
+- open: Integral inequalities only; the same counterexample set contributes little at other α, so L²/L⁶ bounds are not obstructed. | tags: sup form, counterexample, equidistribution
+
+### F-POLY-003 · Average-τ route for the 6th moment
+
+- track: exponent | status: FALSE | claim: Replace the pointwise divisor bound `D(σ) ≤ 2τ(|σ|)` by an average over the 4-tuple convolution, saving one power of n.
+- killed-by: [proved] `τ ≥ 1` pointwise forces the main term to `n⁴` exactly: `E₃ ≤ n⁴·(Σ τ(c)/n⁴)` and the average is ≥ 1; numerics confirm `Στ/n⁴ ≈ 15.2` with no decay in n or M. No Hölder reweighting beats it, since every L^p norm of τ on the range is ≍ the range times a power of log. ref: work-goldbach/v3/weylset/DECISION.md (§C).
+- scope: Divisor-function moment estimates as the only input; also the `D₄ = D∗D` diagonal `σ∈{0,δ}` handled by 2n·D(δ).
+- open: A bound that uses the *support structure* of D (chord differences of a cubic), not just its pointwise size. | tags: divisor function, average τ, sixth moment
+
+### F-POLY-004 · CDW 2-dim → 1-dim bridge
+
+- track: exponent | status: BARRIER | claim: Use Cushman–Demeter–Wu (arXiv:2608.12316) `J₃(γ(X)) ≪ |X|^{3+ε}` for γ=(t,f(t)) strictly convex to get the one-dimensional `E₃ = #{Σf(aᵢ)=Σf(bᵢ)} ≪ M^ε n³`.
+- killed-by: [proved] CDW's J₃ is the codimension-2 count (x-sum AND f-sum both equal); our E₃ is codimension-1. The natural bridge `E₃ = Σ_t (Σ_S r_S(t))² ≤ (3M)·J₃^{CDW}` costs one full M, and the paper (v3 read in full) contains NO pointwise fiber bound — its interlacing lemma controls order structure inside equal-sum fibers, not the fiber size, and the mixed-sign quantities appear only in a discarded 10/3 sketch with average-only control. The two follow-ups (2609.13105, 2608.18956) are also average-type.
+- scope: Any citation of CDW as a black box for the 1-dim energy.
+- open: A pointwise bound `r_S(t) ≤ n^ε`-type (see F-POLY-007, which proves exactly this and closes CDW's cubic case elementarily), plus a treatment of the cross-layer terms Σ_{S≠S'}. | tags: CDW, convex curve, codimension, bridge
+
+### F-POLY-005 · Layer identity trap (missing cross terms)
+
+- track: exponent | status: FALSE | claim: `E₃ = Σ_{S,t} r_S(t)²` with `r_S(t) = #{(a,b,c) : a+b+c = S, ΣP = t}`.
+- killed-by: [proved] The identity is false: `Σ_{S,t} r_S(t)²` counts pairs with equal x-sum AND equal P-sum (the 2-dim CDW count), while `E₃` only requires equal P-sum. Counterexample: A = {0,1,6,8,9}, P = x³, t = 729 = 1³+6³+8³ = 9³+0³+0³: the two triples have x-sums 15 and 9, so E₃ receives (6+3)² = 81 while Σ r_S(t)² receives 6²+3² = 45. ref: work-goldbach/v3/s4el/DECISION.md step 1 (the proof of "Theorem F" is invalid for exactly this reason; the valid part is F-POLY-007).
+- scope: Any layer/decomposition argument; the cross-layer sum Σ_{S≠S'} Σ_t r_S(t)r_{S'}(t) is the entire remaining gap.
+- open: Bound the cross-layer terms, e.g. via the two-layer divisibility + divisor correlation Σ_x τ(x)τ(x+h). | tags: layer decomposition, cross terms, false identity
+
+### F-POLY-006 · Uniform 2-vs-1 representation bound
+
+- track: exponent | status: FALSE | claim: `H₃(t) := #{(c,d,e) : P(c)+P(d)−P(e) = t} ≤ M^ε(1+n²/M²)` for all t.
+- killed-by: [proved] Diagonal: for t = P(g), the families (g,d,d) and (c,g,c) give H₃(P(g)) ≥ 2n−1, beating the target whenever n ≫ M^ε. Also note Σ_t H₃(t)² = E₃ exactly (involution), so any L² bound on H₃ is circular — only a genuine fiber argument (with the diagonal excluded) can work.
+- scope: Uniform sup bounds on mixed-sign representation functions.
+- open: Restricted versions: t ∉ P(A), or a weighted sum with the diagonal removed; numerics show H₃(t) ≍ √n off the diagonal (t ∉ P(A), all ranges tested). | tags: sup bound, diagonal, representation function
+
+### F-POLY-007 (LIVE, not failed) · Elementary layer divisibility ⇒ CDW cubic case
+
+- track: exponent | status: PROVED (Lean in progress) | claim: For cubic P and the 2-dim count, `J₃^{CDW}(P,A) ≤ C·M^ε·n³` with a fully elementary self-contained proof.
+- killed-by: — (this one landed; listed so nobody re-derives it).
+- Proof core: layer identity `(3αu+2β)(u−w)(u+w) = 4[Q(u)+P(S−u)−t]` (u=a+b, w=a−b), substitute z = 3αu+2β and multiply by 27α²: `3z(z−2β−3αw)(z−2β+3αw) = G(z)`, G ∈ ℤ[z] ⟹ `z | G(0)` with `G(0) = 16β³+4(3αS+2β)³+12β(3αS+2β)²+108α²γS+324α²ν−108α²t`; so `r_S(t) ≤ 2τ(|G(0)|) + n·1[t=t*(S)]` and `J₃^{CDW} = Σ_{S,t} r_S(t)² ≤ (2τ_max+3)n³`. Exceptions (z=0; G(0)=0 with β=0 forces c=−a hence no solutions on A ⊆ [1,M]) are handled. ref: work-goldbach/v3/s4el/DECISION.md §1 (layer bound), work-goldbach/v3/j3cdw/ (Lean).
+- scope: The codimension-2 count only. Does NOT give the 1-dim E₃ (cross-layer gap, F-POLY-005).
+- open: Extend the same divisibility to the two-layer (S,S') system; the coefficients of G(0) in t are identical for all layers (−108α²), so the two-layer constraint is `z|H(S)−108α²t ∧ z'|H(S')−108α²t` — a Chinese-remainder type rigidity on t. | tags: CDW, elementary, divisibility, τ, cubic, layer
+
+### F-POLY-008 (LIVE, not failed) · Affine-dense branch closes the "cheaper cut"
+
+- track: lean | status: PROVED | claim: Issue #7953 §9.2 suggested restricting to `#H ≤ |A|` (≈ arithmetic progressions) as a cheaper cut that avoids Weyl entirely. This is now formalized and stronger: `A = a₀ + d·B` with `span(B) ≤ |B|·M^{ε/10}` ⟹ target count ≤ C·M^ε·|A|⁵ with C depending only on P and ε (not on a₀,d,B).
+- killed-by: — (landed).
+- Proof core: `P(q·X)` is still cubic, so `E₄(P, q·[1,N]) = E₄(P̃,[1,N])` with `P̃ = P∘(qX)`; the value bound `|P̃(y)| = |P(qy)| ≤ K·M³` is independent of q, so the span term disappears and the entire ε-budget goes to the divisor cap (δ = ε/6 instead of ε/12). Machine-checked to strictly cover both the dense branch and the AP branch (two `from_affine` corollaries). Caution recorded: translation is NOT absorbable (the "squares equal" conjunct is not translation-invariant; X³, a₀=5, q=3 jumps 1152 → 2304), so the scaling must route through E₄, never through the target statement.
+- scope: All arithmetic progressions and all sets that are scaled dense. The residual family is gcd-1 sets with large span.
+- open: The residual family reduces to the 1-dim E₃ (F-POLY-005 cross-layer). | tags: affine, scaling, AP, cheaper cut, board-verified
+
+## Live assets index (board-verified, Lean exit 0)
+
+- 20 leaves merged in `All20.lean` (9,017 lines): divisor_card_rpow, fiber_bound, energy_counting_4tau,
+  hadamard_4tuple_fiber_rpow, generic/pure cubic 3v1 hits, dense_cubic_energy_bound, E4_le_E3_mul,
+  mother_of_E4, E3_small, odd_cube_mod_pow2_inj, cubic_chord_fiber_le_two, mother_of_E3 (conclusion
+  definitionally equal to the frozen Prop, byte-sliced check), mother_small, mother_dense,
+  mother_better, mother_better2, mother_dense2, mother_union, mother_ap, mother_affine_dense.
+- `mother_of_E3` is the plug: any proof of `E₃ ≤ C·M^ε·n³` closes the whole lemma in one line.
